@@ -4,13 +4,15 @@ const mongoose = require('mongoose');
 
 const authRoutes = require('./Middleware/Auth.routes');
 const productRoutes = require('./Routes/product.routes');
-
+const todoRoutes = require('./Routes/todo.routes');
 
 const app = express();
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
+app.use('/api/todos', todoRoutes);
+
 
 app.get('/', (req, res) => {
   res.send('API running...');
