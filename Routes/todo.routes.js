@@ -10,11 +10,16 @@ router.post('/sync', auth, async (req, res) => {
   try {
     const { data } = await axios.get('https://jsonplaceholder.typicode.com/todos/1');
 
+    var completedStatus = "";
+    if (data.userId == 1) {
+        completedStatus = true;
+    }
+
     const todo = await Todo.create({
       userId: data.userId,
       externalId: data.id,
       title: data.title,
-      completed: data.completed,
+      completed: completedStatus,
     });
 
     res.status(201).json(todo);

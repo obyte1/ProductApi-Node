@@ -26,7 +26,7 @@ router.post('/', auth, upload.single('image'), async (req, res) => {
     if (req.file) {
       const uploadResult = await cloudinary.uploader.upload(
         `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`,
-        { folder: 'products' }
+        { folder: 'products2' }
       );
 
       imageUrl = uploadResult.secure_url;
