@@ -18,9 +18,20 @@ app.get('/', (req, res) => {
   res.send('API running...');
 });
 
-mongoose.connect('mongodb://localhost:27017/ProductDB')
-  .then(() => console.log('Connected to DB'))
-  .catch(err => console.error(err));
+// mongoose.connect('mongodb://localhost:27017/ProductDB')
+//   .then(() => console.log('Connected to DB'))
+//   .catch(err => console.error(err));
+
+mongoose.connect("mongodb+srv://Joshua:josh2009stickz@backenddp.ewa54lr.mongodb.net/Node-API?appName=BackendDP")
+  .then(() => {
+    console.log("Connected to MongoDB");
+    // app.listen(5001, () => {
+    //   console.log('Server listening on port 5001');
+    // });
+  })
+  .catch((error) => {
+    console.error("Error connecting to MongoDB:", error);
+  });
 
 app.listen(3000, () => {
   console.log('Server running on port 3000');
